@@ -276,7 +276,7 @@ SeeingOffInfo	あなたの最期を見送ってあげる
 ChairmanInfo	会議開閉を操ろう
 SillySheriffInfo	ごめん、ちょっと調子悪いみたい
 SympathizerInfo	ふたりで白をとり合おう
-BlinderInfo	私をキルしてもいいんだよ?
+BlinderInfo	私をキルしてもいいんだよ？
 MedicInfo	あなただけは斬られてほしくないんだ
 GrudgeSheriffInfo	私には恨まれないようにしてくれ
 CandleLighterInfo	ろうが無くなるまでには、、
@@ -316,10 +316,10 @@ NekomataInfoLong	自身が追放された時、ランダムな船員1人を道�
 ExpressInfoLong	自身の移動速度が速い。
 SeeingOffInfoLong	会議で追放された船員がインポスターであるかの情報を得る。
 ChairmanInfoLong	自身がベントに入ると会議を開くことができる。通常ボタン回数が残っている場合、残りボタン回数と同時に消費する。サボタージュ中はベントによる会議を開けない。
-SillySheriffInfoLong	[クルー陣営]\n
+SillySheriffInfoLong	インポスターをキルできるシェリフがバカになった。
 SympathizerInfoLong	[クルー陣営]\n共鳴者は必ず2人でしか設定できない。\n設定タスク数まで完了させると自身にしか見えない◎がつく。2人ともタスクが互いに設定数を超えた時、相手にも◎が付きもう1人の共鳴者が誰か分かる。
 BlinderInfoLong	[クルー陣営]\n独立した視野を持つクルー。\nキルしてきた人の視野をブラインダー自身の視野と同じにさせる。キルした人は元設定に関わらず停電の影響を受けるようになる。
-MedicInfoLong	[クルー陣営]\n自身以外の誰か1人に1回、キルを防ぐシールドを付与することが出来る。タスクターン中、ベントに出入りすることで付与するプレイヤーを指定できる。\nシールドが張られた側はシールド付与、キルガード共に確認できない。メディック側はシールドを付与するとそのプレイヤーにマークが付き、シールドがキルにより?がされるとそのマークは消える。
+MedicInfoLong	[クルー陣営]\n自身以外の誰か1人に1回、キルを防ぐシールドを付与することが出来る。タスクターン中、ベントに出入りすることで付与するプレイヤーを指定できる。\nシールドが張られた側はシールド付与、キルガード共に確認できない。メディック側はシールドを付与するとそのプレイヤーにマークが付き、シールドがキルにより剥がされるとそのマークは消える。
 GrudgeSheriffInfoLong	[クルー陣営]\nベントでキルしたいプレイヤーを選択する。その人に近づいた時、クルー陣営でなければキルすることができる。\nその人がクルー等グラージシェリフがキルできない役職であった場合、近づいた時に自殺する。
 CandleLighterInfoLong	[クルー陣営]\n視界がろうそくのようにだんだんと小さく狭くなっていく。しかし他人と違いろうそくで周りを灯している為、停電の影響は受けない。\nタスクを全て完了させると新たに一本ろうそくが供給され、一番明るい状態に点け直すことができる。
 FortuneTellerInfoLong	(クルーメイト陣営):\n占うことで、他のプレイヤーの役職をみることができる。\n占いたい人に投票することで次の会議で占い結果が表示される。
@@ -586,8 +586,8 @@ Archenemy	宿敵
 ArchenemyInfo	え、私に戦いを挑むのですか？
 ArchenemyInfoLong	[属性]:\n決闘者に闘いを申し込まれた。決闘者が誰か表示され、宿敵の勝利条件は「勝利判定時に自身が生存、且つ決闘者が死亡で追加勝利」となる。
 ChainShifterAddon	チェインシフター
-ChainShifterAddonInfo	?
-ChainShifterAddonInfoLong	?
+ChainShifterAddonInfo	 
+ChainShifterAddonInfoLong	 
 Last-	ラスト
 Complete-	コンプリート
 	
@@ -1125,7 +1125,7 @@ GhostCantSeeOtherRoles	幽霊が他人の役職を見ることができない
 GhostCantSeeOtherVotes	幽霊が他人の投票先を見ることができない
 GhostCantSeeOtherTasks	幽霊が他人のタスク進捗を見ることができない
 GhostCanSeeOtherTeams	幽霊が他人の陣営を見ることができる
-GhostCanSeeOtherTeamsInfoLong	幽霊視点で、他人の陣営を表示する機能。\n?：インポスター陣営(インポスター役職)\n?：インポスター陣営(マッド役職)\n?：クルー陣営\n?：第三陣営
+GhostCanSeeOtherTeamsInfoLong	幽霊視点で、他人の陣営を表示する機能。\nⒾ：インポスター陣営(インポスター役職)\nⓂ：インポスター陣営(マッド役職)\nⒸ：クルー陣営\nⓃ：第三陣営
 GhostCanSeeDeathReason	幽霊が死因を見ることができる
 HostGhostIgnoreTasks	ホストは死後タスクを免除する
 GhostIgnoreTasks	死人のタスクを免除する
@@ -1175,7 +1175,7 @@ ShowRevengeTargetInfoLong	道連れされた人が誰か、会議時にチャッ
 ShowRoleInfoAtFirstMeeting	初めの会議で役職説明を表示する
 ShowRoleInfoAtFirstMeetingInfoLong	最初の会議で、全員のチャットにそれぞれ割り当てられた役職の説明を自動で表示させる機能。
 DisplayTeamMark	陣営マークを表示する
-DisplayTeamMarkInfoLong	役職名の前に陣営マークを表示する機能。\n?：インポスター陣営(インポスター役職)\n?：インポスター陣営(マッド役職)\n?：クルー陣営\n?：第三陣営
+DisplayTeamMarkInfoLong	役職名の前に陣営マークを表示する機能。\nⒾ：インポスター陣営(インポスター役職)\nⓂ：インポスター陣営(マッド役職)\nⒸ：クルー陣営\nⓃ：第三陣営
 FixSpawnPacketSize	(試験的機能) ８人以上で切断が発生する場合のみオン
 HideAndSeekInfo	かくれんぼ:\n会議を開くことはできず、クルーはタスク完了、インポスターは全クルー殺害でのみ勝利することができる。\nインポスターは赤、クルーは青に体の色が変更される。
 StandardHASInfo	役職入りでかくれんぼ:\n会議を開くことはできず、クルーはタスク完了、インポスターは全クルー殺害でのみ勝利することができる。
@@ -1196,7 +1196,7 @@ addonShowModes.All	全て表示
 addonShowModes.TOH	マーク
 DisplayComingOutEnable	CO可否マークを表示する
 DisplayComingOutEnableInfoLong	ホストが設定するCO可否を、名前上に記載される役職名の横にマークで表示する機能。
-displayComingOut.NG	×
+displayComingOut.NG	✕
 displayComingOut.None	なし
 displayComingOut.OK	○
 displayComingOut.Limit	△
