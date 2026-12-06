@@ -26,27 +26,27 @@ public sealed class Chairman : RoleBase
     )
     {
         NumOfUseButton = OptionNumOfUseButton.GetInt();
-        IgnoreSkip = OptionIgnoreSkip.GetBool();
+        useForceSkip = OptionForceSkip.GetBool();
 
         LeftButtonCount = NumOfUseButton;
     }
 
     private static OptionItem OptionNumOfUseButton;
-    private static OptionItem OptionIgnoreSkip;
+    private static OptionItem OptionForceSkip;
     enum OptionName
     {
         MayorNumOfUseButton,
-        ChairmanIgnoreSkip,
+        ChairmanForceSkip,
     }
     public static int NumOfUseButton;
-    public static bool IgnoreSkip;
+    public static bool useForceSkip;
 
     public int LeftButtonCount;
     private static void SetupOptionItem()
     {
         OptionNumOfUseButton = IntegerOptionItem.Create(RoleInfo, 10, OptionName.MayorNumOfUseButton, new(1, 20, 1), 2, false)
             .SetValueFormat(OptionFormat.Times);
-        OptionIgnoreSkip = BooleanOptionItem.Create(RoleInfo, 11, OptionName.ChairmanIgnoreSkip, false, false);
+        OptionForceSkip = BooleanOptionItem.Create(RoleInfo, 11, OptionName.ChairmanForceSkip, false, false);
     }
     public override void ApplyGameOptions(IGameOptions opt)
     {
@@ -79,7 +79,7 @@ public sealed class Chairman : RoleBase
         // 既定値
         var (votedForId, numVotes, doVote) = base.ModifyVote(voterId, sourceVotedForId, isIntentional);
         var baseVote = (votedForId, numVotes, doVote);
-        if (IgnoreSkip || voterId != Player.PlayerId || sourceVotedForId == Player.PlayerId || sourceVotedForId >= 253 || !Player.IsAlive())
+        if (!useForceSkip || voterId != Player.PlayerId || sourceVotedForId == Player.PlayerId || sourceVotedForId >= 253 || !Player.IsAlive())
         {
             return baseVote;
         }
@@ -89,7 +89,7 @@ public sealed class Chairman : RoleBase
 
     public override string GetSuffix(PlayerControl seer, PlayerControl seen = null, bool isForMeeting = false)
     {
-        if (!isForMeeting || !Player.IsAlive() || IgnoreSkip) return string.Empty;
+        if (!isForMeeting || !Player.IsAlive() || !useForceSkip) return string.Empty;
 
         //seenが省略の場合seer
         seen ??= seer;
