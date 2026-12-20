@@ -27,7 +27,7 @@ static class CustomRolesHelper
         if (roleInfo != null)
             return roleInfo.CustomRoleType == CustomRoleTypes.Impostor;
         
-        return role == CustomRoles.CCRedLeader;
+        return role is CustomRoles.CCRedLeader or CustomRoles.Phantom;
     }
     public static bool IsMadmate(this CustomRoles role)
     {
@@ -340,6 +340,7 @@ static class CustomRolesHelper
         return role switch
         {
             CustomRoles.GM => RoleTypes.GuardianAngel,
+            CustomRoles.Phantom => RoleTypes.Phantom,
 
             _ => role.IsImpostor() ? RoleTypes.Impostor : RoleTypes.Crewmate,
         };

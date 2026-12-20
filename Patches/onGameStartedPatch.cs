@@ -1220,7 +1220,7 @@ public static class StandardIntroHelper
 
                 if (roleInfo?.IsDesyncImpostor ?? false) continue;
 
-                var baseRole = roleInfo?.BaseRoleType?.Invoke() ?? RoleTypes.Crewmate;
+                var baseRole = roleInfo?.BaseRoleType?.Invoke() ?? role.GetRoleTypes();
                 pc.RpcSetRoleDesync(baseRole, pc.GetClientId());
             }
             SyncDesyncImpostorRoleViews();
