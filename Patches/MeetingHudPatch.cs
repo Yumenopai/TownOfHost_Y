@@ -448,6 +448,7 @@ public static class MeetingHudPatch
                         Logger.Info($"AfterMeeting baseRole: {pc.GetNameWithRole()} -> {baseRole}", "AfterMeeting_RoleSync");
                     }
 
+                    StandardIntroHelper.SyncDesyncImpostorRoleViews();
                     Utils.NotifyRoles();
                 }, 0.5f, "AfterMeeting_RoleSync");
             }
