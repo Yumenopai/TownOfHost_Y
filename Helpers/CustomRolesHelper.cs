@@ -140,7 +140,6 @@ static class CustomRolesHelper
           
             or CustomRoles.EvilHacker //一旦封印
             or CustomRoles.EvilDyer //封印
-            or CustomRoles.Nemesis //封印
             or CustomRoles.Potentialist
             or CustomRoles.Impostor or CustomRoles.Crewmate;
     }
