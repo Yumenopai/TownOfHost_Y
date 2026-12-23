@@ -442,6 +442,7 @@ namespace TownOfHostY
                     {
                         reason = GameOverReason.ImpostorsByKill;
                         CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Nemesis);
+                        CustomWinnerHolder.WinnerRoles.Add(CustomRoles.Nemesis);
                     }
                     else
                     {
@@ -471,6 +472,7 @@ namespace TownOfHostY
                     {
                         reason = GameOverReason.ImpostorsByKill;
                         CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Nemesis);
+                        CustomWinnerHolder.WinnerRoles.Add(CustomRoles.Nemesis);
                     }
                     else
                     {
