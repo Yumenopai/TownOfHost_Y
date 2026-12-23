@@ -393,6 +393,7 @@ class IntroCutsceneDestroyPatch
 
         Main.introDestroyed = true;
         var mapId = Main.NormalOptions.MapId;
+        var localPlayer = PlayerControl.LocalPlayer;
 
         if (AmongUsClient.Instance.AmHost)
         {
@@ -408,10 +409,10 @@ class IntroCutsceneDestroyPatch
                 }
             }
 
-            if (PlayerControl.LocalPlayer.Is(CustomRoles.GM))
+            if (localPlayer != null && localPlayer.Is(CustomRoles.GM))
             {
-                PlayerControl.LocalPlayer.RpcExile();
-                PlayerState.GetByPlayerId(PlayerControl.LocalPlayer.PlayerId).SetDead();
+                localPlayer.RpcExile();
+                PlayerState.GetByPlayerId(localPlayer.PlayerId).SetDead();
             }
 
             switch ((MapNames)mapId)
@@ -434,11 +435,11 @@ class IntroCutsceneDestroyPatch
                     break;
             }
 
-            var roleInfo = PlayerControl.LocalPlayer.GetCustomRole().GetRoleInfo();
-            var amDesyncImpostor = roleInfo?.IsDesyncImpostor == true;
-            if (amDesyncImpostor)
+            if (localPlayer?.Data?.Role != null)
             {
-                PlayerControl.LocalPlayer.Data.Role.AffectedByLightAffectors = false;
+                var roleInfo = localPlayer.GetCustomRole().GetRoleInfo();
+                if (roleInfo?.IsDesyncImpostor == true)
+                    localPlayer.Data.Role.AffectedByLightAffectors = false;
             }
 
             foreach (var kvp in PlayerState.AllPlayerStates)
@@ -453,11 +454,11 @@ class IntroCutsceneDestroyPatch
         }
         else
         {
-            var roleInfo = PlayerControl.LocalPlayer.GetCustomRole().GetRoleInfo();
-            var amDesyncImpostor = roleInfo?.IsDesyncImpostor == true;
-            if (amDesyncImpostor)
+            if (localPlayer?.Data?.Role != null)
             {
-                PlayerControl.LocalPlayer.Data.Role.AffectedByLightAffectors = false;
+                var roleInfo = localPlayer.GetCustomRole().GetRoleInfo();
+                if (roleInfo?.IsDesyncImpostor == true)
+                    localPlayer.Data.Role.AffectedByLightAffectors = false;
             }
         }
 
