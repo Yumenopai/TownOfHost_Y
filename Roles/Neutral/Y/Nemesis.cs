@@ -183,24 +183,24 @@ public sealed class Nemesis : RoleBase, IKiller, ISchrodingerCatOwner
 
         var killedPlayerData = nemesis.killedPlayer.Data;
         var colorText = killedPlayerData.ColorName;
-        string message = string.Format(Translator.GetString("NemesisKilledPlayerMessage"), $"{killedPlayerData.PlayerName}({colorText.Color(killedPlayerData.Color)})");
+        string message = string.Format(Translator.GetString("NemesisKilledPlayerMessage"), $"{killedPlayerData.PlayerName}{colorText.Color(killedPlayerData.Color)}");
 
         Utils.SendMessageAutoSplit($"{formatTag}{message}", true, nemesisTitle, formatTag: formatTag);
     }
 
     public static (string, int) AddMeetingDisplay()
     {
-        if (nemesis.killedPlayer == null)
+        if (nemesis == null || nemesis.killedPlayer == null)
         {
             return ("", 0);
         }
 
         StringBuilder addText = new();
-        addText.Append($"<color={nemesis.Player.GetRoleColorCode()}>").Append(Translator.GetString("NemesisKilledPlayerHeader")).Append("</color>");
+        addText.Append($"<size=80%><color={nemesis.Player.GetRoleColorCode()}>").Append(Translator.GetString("NemesisKilledPlayerHeader"));
 
         var killedPlayerData = nemesis.killedPlayer.Data;
         var colorText = killedPlayerData.ColorName;
-        addText.Append(':').Append(colorText.Color(killedPlayerData.Color));
+        addText.Append(":</color>").Append(colorText.Color(killedPlayerData.Color)).Append("</size><line-height=0.8em>\n　</line-height>");
 
         return (addText.ToString(), 1);
     }
