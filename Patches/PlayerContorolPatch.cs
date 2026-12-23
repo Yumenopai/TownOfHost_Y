@@ -733,22 +733,19 @@ class CoEnterVentPatch
             if (Options.CurrentGameMode == CustomGameMode.HideAndSeek && Options.IgnoreVent.GetBool())
                 __instance.RpcBootFromVent(id);
 
-
             bool roleAllowsVent = user.GetRoleClass()?.OnEnterVent(__instance, id) ?? true;
             bool ventTaskAllows = VentEnterTask.OnEnterVent(__instance, id);
+            var roleClass = user.GetRoleClass();
+            bool hasEngineerVent = user.Data.Role.Role == RoleTypes.Engineer || roleClass?.HasEngineerVent == true;
             bool canVent = (VentEnterTask.HaveTask(user) && ventTaskAllows) ||
                 (user.GetCustomRole().IsCCCatRoles() && CatchCat.CatPlayer.CanUseVent(user)) ||
-                user.Data.Role.Role == RoleTypes.Engineer ||
+                hasEngineerVent ||
                 user.CanUseImpostorVentButton();
 
             if (!roleAllowsVent || !canVent)
-            {
                 _ = new LateTask(() => { __instance.RpcBootFromVent(id); }, 0.5f, "Cancel Vent");
-            }
             else if (user.GetCustomRole().IsCCCatRoles() && !CatchCat.CatPlayer.CanUseVent(user))
-            {
                 _ = new LateTask(() => { __instance.RpcBootFromVent(id); }, 0.5f, "Cancel Vent");
-            }
         }
         return true;
     }
@@ -758,26 +755,6 @@ class RpcEnterVentPatch
 {
     public static void Postfix(PlayerPhysics __instance, [HarmonyArgument(0)] int id)
     {
-        if (!AmongUsClient.Instance.AmHost) return;
-
-        var user = __instance.myPlayer;
-        if (user == null) return;
-
-        bool roleAllowsVent = user.GetRoleClass()?.OnEnterVent(__instance, id) ?? true;
-        bool ventTaskAllows = VentEnterTask.OnEnterVent(__instance, id);
-        bool canVent = (VentEnterTask.HaveTask(user) && ventTaskAllows) ||
-            (user.GetCustomRole().IsCCCatRoles() && CatchCat.CatPlayer.CanUseVent(user)) ||
-            user.Data.Role.Role == RoleTypes.Engineer ||
-            user.CanUseImpostorVentButton();
-
-        if (!roleAllowsVent || !canVent)
-        {
-            _ = new LateTask(() => { __instance.RpcBootFromVent(id); }, 0.5f, "Cancel Vent");
-        }
-        else if (user.GetCustomRole().IsCCCatRoles() && !CatchCat.CatPlayer.CanUseVent(user))
-        {
-            _ = new LateTask(() => { __instance.RpcBootFromVent(id); }, 0.5f, "Cancel Vent");
-        }
     }
 }
 
