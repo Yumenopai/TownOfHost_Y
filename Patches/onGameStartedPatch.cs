@@ -1054,7 +1054,7 @@ public static class StandardIntroHelper
             var roleInfo = role.GetRoleInfo();
             var roleType = role.GetRoleTypes();
 
-            if (roleInfo?.IsDesyncImpostor == true && role.IsCrewmate())
+            if (roleInfo?.IsDesyncImpostor == true)
             {
                 pc.RpcSetRoleDesync(roleInfo.BaseRoleType.Invoke(), pc.GetClientId());
                 foreach (var viewer in Main.AllPlayerControls)
@@ -1066,7 +1066,7 @@ public static class StandardIntroHelper
                 continue;
             }
 
-            if (roleInfo?.IsDesyncImpostor == true || role.IsMadmate()
+            if (role.IsMadmate()
                 || (role.IsNeutral() && !role.IsImpostor()))
             {
                 if (role.IsCrewmate()) roleType = RoleTypes.Crewmate;
@@ -1094,7 +1094,6 @@ public static class StandardIntroHelper
             }
         }
 
-
         new LateTask(() =>
         {
             foreach (var pc in Main.AllPlayerControls)
@@ -1103,7 +1102,7 @@ public static class StandardIntroHelper
 
             var hostCustomRole = PlayerControl.LocalPlayer.GetCustomRole();
             var hostRoleInfo = hostCustomRole.GetRoleInfo();
-            var hostRoleType = (hostRoleInfo?.IsDesyncImpostor == true) ? RoleTypes.Crewmate : hostCustomRole.GetRoleTypes();
+            var hostRoleType = hostRoleInfo?.BaseRoleType?.Invoke() ?? hostCustomRole.GetRoleTypes();
             if (hostRoleType != RoleTypes.Crewmate)
             {
                 PlayerControl.LocalPlayer.SetRoleEx(hostRoleType);
@@ -1118,6 +1117,8 @@ public static class StandardIntroHelper
                 if (pc.GetCustomRole().GetRoleTypes() != RoleTypes.Phantom) continue;
                 pc.RpcSetRoleNormal(RoleTypes.Phantom, true);
             }
+
+            SyncDesyncImpostorRoleViews();
 
             HudManagerCoShowIntroPatch.Cancel = false;
             DestroyableSingleton<HudManager>.Instance.StartCoroutine(
@@ -1147,7 +1148,6 @@ public static class StandardIntroHelper
                     else if (role.IsNeutral()) roleType = RoleTypes.Crewmate;
                 }
 
-
                 if (roleInfo?.IsDesyncImpostor == true)
                 {
                     pc.RpcSetRoleDesync(roleInfo.BaseRoleType.Invoke(), pc.GetClientId());
@@ -1172,6 +1172,14 @@ public static class StandardIntroHelper
         _ = new LateTask(() => SetRole(), 5.5f, "StandardIntro_SetRole");
     }
 
+    private static bool IsImpostorBaseRole(RoleTypes roleType)
+    {
+        return roleType is RoleTypes.Impostor
+            or RoleTypes.Shapeshifter
+            or RoleTypes.Phantom
+            or RoleTypes.Viper;
+    }
+
     public static void SyncDesyncImpostorRoleViews()
     {
         if (!AmongUsClient.Instance.AmHost) return;
@@ -1190,12 +1198,15 @@ public static class StandardIntroHelper
                 if (target.GetClientId() == -1) continue;
 
                 var targetRole = target.GetCustomRole();
-                if (targetRole.GetCustomRoleTypes() != CustomRoleTypes.Impostor) continue;
+                var targetRoleInfo = targetRole.GetRoleInfo();
+                bool isImpostorTeam = targetRole.GetCustomRoleTypes() == CustomRoleTypes.Impostor;
+                bool isDesyncImpostor = targetRoleInfo?.IsDesyncImpostor == true;
+                if (!isImpostorTeam && !isDesyncImpostor) continue;
 
-                var targetRoleType = targetRole.GetRoleTypes() == RoleTypes.Phantom
-                    ? RoleTypes.Phantom
-                    : RoleTypes.Crewmate;
-                target.RpcSetRoleDesync(targetRoleType, seerClientId);
+                var targetRoleType = targetRoleInfo?.BaseRoleType?.Invoke() ?? targetRole.GetRoleTypes();
+                if (!IsImpostorBaseRole(targetRoleType)) continue;
+
+                target.RpcSetRoleDesync(RoleTypes.Crewmate, seerClientId);
             }
         }
     }

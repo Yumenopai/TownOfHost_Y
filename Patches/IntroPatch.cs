@@ -333,8 +333,14 @@ class BeginImpostorPatch
 {
     public static bool Prefix(IntroCutscene __instance, ref Il2CppSystem.Collections.Generic.List<PlayerControl> yourTeam)
     {
-        if (PlayerControl.LocalPlayer.Is(CustomRoles.Sheriff)
-            || PlayerControl.LocalPlayer.Is(CustomRoles.Hunter)
+        if (PlayerControl.LocalPlayer.GetCustomRole().GetRoleInfo()?.IsDesyncImpostor == true)
+        {
+            yourTeam = new Il2CppSystem.Collections.Generic.List<PlayerControl>();
+            yourTeam.Add(PlayerControl.LocalPlayer);
+            return true;
+        }
+
+        if (PlayerControl.LocalPlayer.Is(CustomRoles.Hunter)
             || PlayerControl.LocalPlayer.Is(CustomRoles.SillySheriff)
             || PlayerControl.LocalPlayer.Is(CustomRoles.jO))
         {
