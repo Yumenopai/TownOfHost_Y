@@ -365,7 +365,7 @@ Ogre	鬼
 Pirate	海賊
 Gang	一味
 ChainShifter	チェインシフター
-Vendetta	ヴェンデッタ
+Nemesis	ネメシス
 	
 ArsonistInfo	燃やせ
 JesterInfo	追放されよう
@@ -400,7 +400,7 @@ OgreInfo	金棒を持たせたな？
 PirateInfo	海賊団船長とはこの私だ
 GangInfo	一味として船長を勝たせるんだ
 ChainShifterInfo	あなたは負けよっ！
-VendettaInfo	あいつに怨念があんねん
+NemesisInfo	報復しなければならぬ
 	
 ArsonistInfoLong	(ニュートラル):\nキルボタンを使おうとすると、ターゲットに油を塗れる。\nすべてのクルーに油を塗ったら船を燃やして勝利する。
 JesterInfoLong	(ニュートラル):\n会議で追放された時に単独勝利できる。\n追放されず試合が終了orキルされると敗北。
@@ -429,7 +429,7 @@ OgreInfoLong	[ニュートラル]:\nゲーム決着時に、インポスター�
 PirateInfoLong	[ニュートラル]\nはじめに誰かキルする。そのキルされた人は死亡するが、海賊の一味となり勝利条件が「海賊の勝利」に変化する。\n一味はタスクを持ち、一味のタスク完了度により海賊の能力が拡大する。\nインポスターの全滅かつ、海賊の数がクルーと同数または上回ると単独で勝利する。\n[一味のタスクによる海賊の能力]\n25%完了：ベント使用可能\n50%完了：キル可能\n75%完了：バフ属性の付与\n100%完了：インポスターが誰か分かる
 GangInfoLong	[ニュートラル]\n海賊の勝利を目指そう。一味のタスク完了度により海賊の能力が拡大する。\n[タスク]\n25%完了：ベント使用可能\n50%完了：キル可能\n75%完了：バフ属性の付与\n100%完了：インポスターが誰か分かる
 ChainShifterInfoLong	[ニュートラル]\nチェインシフターでゲームを終了すると負けになる役職。\nチェインシフターは他のクルーの近くにしばらくいることで相手に移すことができる。\nチェインシフターを移した後に変化した役職で勝利できる。
-VendettaInfoLong	[ニュートラル]\n自身が生存していてかつ自身で選択した対象が死亡した状態でいずれかの陣営が勝利した時、追加勝利できる。\n初ターン以外で任意のプレイヤーをキルできる。ただし、キルはターン中に1回のみ。\n対象は初手会議に相手に投票して指定する。初手会議の投票時、ヴェンデッタの投票先は全視点で見えない。初手会議で対象を決定しないと自殺する。\n設定により、自身が対象をキルしていないと勝利できないようにできる。
+NemesisInfoLong	[ニュートラル]\n自身が生存かつターゲットが死亡した状態で、インポスターかクルーが人数による勝利条件を満たすと、横取りで単独勝利する。\n\n任意の船員をキルできる。ただしキルはターンに1回のみ可能で、キルしたターンの会議で船員全員にネメシスによるキルだと通知される。\nターゲットはゲーム開始時に船員からランダムに選ばれる。ターゲットは自身が対象であることを認識できない。
 	
 # ユニット役職	
 	
@@ -953,7 +953,8 @@ ChainShifterShiftInactiveTime	シフト無効時間
 ChainShifterShiftedRole	シフト後に変化する役職
 ChainShifterShiftWhenKilled	キルで強制シフトする
 Random	ランダム
-VendettaSelfKillRequired	自身で対象をキルしないと勝利できない
+NemesisKillLimit	キル可能回数
+NemesisSelfKillRequired	自身で対象をキルしないと勝利できない
 	
 # オプション:ユニット設定	
 	
@@ -1374,6 +1375,9 @@ Message.GuesserDead	が死亡しました
 Message.NextPage	次ページ
 AdministerMessage	【生存者の最終位置リスト】
 RevealerExiledText	[リヴェラー]{0}の{1}
+
+NemesisKilledPlayerHeader	ネメシスキル
+NemesisKilledPlayerMessage	{0}は<color=#d73595>ネメシス</color>によってキルされました。
 	
 Warning.EgoistCannotWin	エゴイストが勝利できません
 Warning.OverrideExiledPlayer	今回の追放はすべて同数投票として表示されます。
@@ -1557,7 +1561,6 @@ DictatorVote	投票で独裁投票
 ChairmanVote	他人投票で強制SKIP
 ForecastVote	投票で占う
 DuelistVote	投票で宿敵を決めろ
-VendettaVote	投票で対象を決めろ
 VoiceReaderMode	チャットの読上げ
 VoiceReaderHost	ホスト
 VoiceReaderRed	レッド

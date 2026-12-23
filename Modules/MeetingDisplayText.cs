@@ -5,6 +5,7 @@ using TownOfHostY.Roles.Crewmate;
 using TownOfHostY.Roles.Madmate;
 using TownOfHostY.Roles.Impostor;
 using static TownOfHostY.Translator;
+using TownOfHostY.Roles.Neutral;
 
 namespace TownOfHostY.Modules;
 
@@ -72,9 +73,14 @@ public static class MeetingDisplayText
 
         (string t, int c) = EvilIgnition.AddMeetingDisplay();
         addText.Append(t); column += c;
+
         (t, c) = Nimrod.AddMeetingDisplay();
         addText.Append(t); column += c;
+
         (t, c) = MadNimrod.AddMeetingDisplay();
+        addText.Append(t); column += c;
+
+        (t, c) = Nemesis.AddMeetingDisplay();
         addText.Append(t); column += c;
 
         return (addText.ToString(), column, height);

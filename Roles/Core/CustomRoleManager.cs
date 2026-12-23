@@ -614,7 +614,7 @@ public enum CustomRoles
     Pirate,
     Gang,
     ChainShifter,
-    Vendetta,
+    Nemesis,
 
     GM,
     CounselorAndMadDilemma,

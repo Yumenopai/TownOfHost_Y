@@ -438,8 +438,16 @@ namespace TownOfHostY
                 }
                 else if (Jackal == 0 && Pirate == 0 && Crew <= Imp) //インポスター勝利
                 {
-                    reason = GameOverReason.ImpostorsByKill;
-                    CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Impostor);
+                    if (Main.AllAlivePlayerControls.Any(p => p.Is(CustomRoles.Nemesis)) && Nemesis.CheckWin())
+                    {
+                        reason = GameOverReason.ImpostorsByKill;
+                        CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Nemesis);
+                    }
+                    else
+                    {
+                        reason = GameOverReason.ImpostorsByKill;
+                        CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Impostor);
+                    }
                 }
                 else if (Imp == 0 && Pirate == 0 && Crew <= Jackal) //ジャッカル勝利
                 {
@@ -459,8 +467,16 @@ namespace TownOfHostY
                 }
                 else if (Jackal == 0 && Pirate == 0 && Imp == 0) //クルー勝利
                 {
-                    reason = GameOverReason.CrewmatesByVote;
-                    CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Crewmate);
+                    if (Main.AllAlivePlayerControls.Any(p => p.Is(CustomRoles.Nemesis)) && Nemesis.CheckWin())
+                    {
+                        reason = GameOverReason.ImpostorsByKill;
+                        CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Nemesis);
+                    }
+                    else
+                    {
+                        reason = GameOverReason.CrewmatesByVote;
+                        CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Crewmate);
+                    }
                 }
                 else return false; //勝利条件未達成
 

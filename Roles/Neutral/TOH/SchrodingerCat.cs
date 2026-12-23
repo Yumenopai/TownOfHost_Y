@@ -357,6 +357,10 @@ public sealed class SchrodingerCat : RoleBase, IAdditionalWinner, IDeathReasonSe
         /// 鬼陣営に所属する状態
         /// </summary>
         Ogre,
+        /// <summary>
+        /// ネメシス陣営に所属する状態
+        /// </summary>
+        Nemesis,
     }
     public static Color GetCatColor(TeamType catType)
     {

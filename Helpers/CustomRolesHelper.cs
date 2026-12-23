@@ -125,7 +125,7 @@ static class CustomRolesHelper
             or CustomRoles.ChainShifter
             or CustomRoles.PlatonicLover
             or CustomRoles.FoxSpirit
-            or CustomRoles.Vendetta;
+            or CustomRoles.Nemesis;
     }
 
     public static bool IsDontShowOptionRole(this CustomRoles role)
@@ -140,7 +140,7 @@ static class CustomRolesHelper
           
             or CustomRoles.EvilHacker //一旦封印
             or CustomRoles.EvilDyer //封印
-            or CustomRoles.Vendetta //封印
+            or CustomRoles.Nemesis //封印
             or CustomRoles.Potentialist
             or CustomRoles.Impostor or CustomRoles.Crewmate;
     }
