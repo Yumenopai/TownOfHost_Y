@@ -428,7 +428,7 @@ public static class MeetingHudPatch
                         // 霊界（死亡済み）プレイヤーにはSetRoleしない
                         if (PlayerState.GetByPlayerId(pc.PlayerId).IsDead) continue;
 
-                        var baseRole = roleInfo?.BaseRoleType?.Invoke() ?? RoleTypes.Crewmate;
+                        var baseRole = roleInfo?.BaseRoleType?.Invoke() ?? role.GetRoleTypes();
                         if (roleInfo?.IsDesyncImpostor == true)
                         {
                             // Desync role: send Impostor to self, Crewmate to all other clients
@@ -448,6 +448,7 @@ public static class MeetingHudPatch
                         Logger.Info($"AfterMeeting baseRole: {pc.GetNameWithRole()} -> {baseRole}", "AfterMeeting_RoleSync");
                     }
 
+                    StandardIntroHelper.SyncDesyncImpostorRoleViews();
                     Utils.NotifyRoles();
                 }, 0.5f, "AfterMeeting_RoleSync");
             }

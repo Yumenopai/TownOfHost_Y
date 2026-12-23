@@ -1164,9 +1164,40 @@ public static class StandardIntroHelper
                 var baseRole = roleInfo?.BaseRoleType?.Invoke() ?? roleType;
                 pc.RpcSetRoleDesync(baseRole, pc.GetClientId());
             }
+
+            SyncDesyncImpostorRoleViews();
+            Utils.NotifyRoles();
         }, 2.2f, "StandardIntro_PostIntroRoleSync");
 
         _ = new LateTask(() => SetRole(), 5.5f, "StandardIntro_SetRole");
+    }
+
+    public static void SyncDesyncImpostorRoleViews()
+    {
+        if (!AmongUsClient.Instance.AmHost) return;
+
+        foreach (var seer in Main.AllPlayerControls)
+        {
+            if (PlayerState.GetByPlayerId(seer.PlayerId).IsDead) continue;
+            if (seer.GetCustomRole().GetRoleInfo()?.IsDesyncImpostor != true) continue;
+            var seerClientId = seer.GetClientId();
+            if (seerClientId == -1) continue;
+
+            foreach (var target in Main.AllPlayerControls)
+            {
+                if (target.PlayerId == seer.PlayerId) continue;
+                if (PlayerState.GetByPlayerId(target.PlayerId).IsDead) continue;
+                if (target.GetClientId() == -1) continue;
+
+                var targetRole = target.GetCustomRole();
+                if (targetRole.GetCustomRoleTypes() != CustomRoleTypes.Impostor) continue;
+
+                var targetRoleType = targetRole.GetRoleTypes() == RoleTypes.Phantom
+                    ? RoleTypes.Phantom
+                    : RoleTypes.Crewmate;
+                target.RpcSetRoleDesync(targetRoleType, seerClientId);
+            }
+        }
     }
 
 
@@ -1189,9 +1220,11 @@ public static class StandardIntroHelper
 
                 if (roleInfo?.IsDesyncImpostor ?? false) continue;
 
-                var baseRole = roleInfo?.BaseRoleType?.Invoke() ?? RoleTypes.Crewmate;
+                var baseRole = roleInfo?.BaseRoleType?.Invoke() ?? role.GetRoleTypes();
                 pc.RpcSetRoleDesync(baseRole, pc.GetClientId());
             }
+            SyncDesyncImpostorRoleViews();
+            Utils.NotifyRoles();
             Main.IsSetRoleFinished = true;
         }, 2.0f, "StandardIntro_SetRoleDelay");
     }

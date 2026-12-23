@@ -108,6 +108,7 @@ public sealed class LoyalDoggy : RoleBase
             masterIsDead = true;
             if (OptionIsInfoPoor.GetBool()) Player.SetCustomRole(CustomRoles.InfoPoor);
             if (OptionIsClumsy.GetBool()) Player.SetCustomRole(CustomRoles.Clumsy);
+            GameData.Instance.RecomputeTaskCounts();
         }
     }
     public static bool IgnoreTask(NetworkedPlayerInfo p)

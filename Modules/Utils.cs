@@ -1097,7 +1097,7 @@ public static class Utils
         return sizeTag ? $"<size={sizePer}%>{text}</size>" : text;
     }
 
-    public static void ShowHelp()
+    public static void ShowHelp(byte PlayerId = byte.MaxValue)
     {
         string formatTag = $"<size=70%><line-height=1.6pic>";
         StringBuilder sb = new();
@@ -1116,7 +1116,7 @@ public static class Utils
         sb.Append($"\n/brackout - {GetString("Command.killflashall")}");
         sb.Append($"\n\n視界が暗転した参加者が発生した場合は、\nチャットコマンド[/brackout・/bo]か、左Control,K,Lを同時に押下してください");
 
-        SendMessageAutoSplit(sb.ToString(), true);
+        SendMessageAutoSplit(sb.ToString(), true, sendTo: PlayerId);
     }
 
     private static void SendMessageAutoSplitAndClearSB(byte PlayerId, StringBuilder sb, string title = "", string formatTag = "")
