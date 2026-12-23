@@ -1097,7 +1097,7 @@ public static class Utils
         return sizeTag ? $"<size={sizePer}%>{text}</size>" : text;
     }
 
-    public static void ShowHelp()
+    public static void ShowHelp(byte PlayerId = byte.MaxValue)
     {
         string formatTag = $"<size=70%><line-height=1.6pic>";
         StringBuilder sb = new();
@@ -1116,7 +1116,7 @@ public static class Utils
         sb.Append($"\n/brackout - {GetString("Command.killflashall")}");
         sb.Append($"\n\n視界が暗転した参加者が発生した場合は、\nチャットコマンド[/brackout・/bo]か、左Control,K,Lを同時に押下してください");
 
-        SendMessageAutoSplit(sb.ToString(), true);
+        SendMessageAutoSplit(sb.ToString(), true, sendTo: PlayerId);
     }
 
     private static void SendMessageAutoSplitAndClearSB(byte PlayerId, StringBuilder sb, string title = "", string formatTag = "")
@@ -1150,11 +1150,11 @@ public static class Utils
         string fullText;
         if (showTitle)
         {
-            fullText = $"{FORMAT_TAG_START}{titleText}\n{text}";
+            fullText = $"{FORMAT_TAG_START}{titleText}\n{formatTag}{text}";
         }
         else
         {
-            fullText = $"{FORMAT_TAG_START}{text}";
+            fullText = $"{FORMAT_TAG_START}{formatTag}{text}";
         }
 
         // 一回の送信で収まる場合はそのまま送信
@@ -1321,19 +1321,26 @@ public static class Utils
 
     public static void ApplySuffix()
     {
-        if (!AmongUsClient.Instance.AmHost) return;
-        string name = DataManager.player.Customization.Name;
+        var client = AmongUsClient.Instance;
+        var localPlayer = PlayerControl.LocalPlayer;
+        var playerData = DataManager.player;
+        if (client == null || !client.AmHost
+            || localPlayer == null
+            || playerData?.Customization == null)
+            return;
+
+        string name = playerData.Customization.Name;
         if (Main.nickName != "") name = Main.nickName;
-        if (AmongUsClient.Instance.IsGameStarted)
+        if (client.IsGameStarted)
         {
             if (Main.nickName == "")
             {
                 if (Options.GetNameChangeModes() == NameChange.Color)
                 {
-                    if (PlayerControl.LocalPlayer.Is(CustomRoles.Rainbow))
+                    if (localPlayer.Is(CustomRoles.Rainbow))
                         name = GetString("RainbowColor");
-                    else
-                        name = Palette.GetColorName(Camouflage.PlayerSkins[PlayerControl.LocalPlayer.PlayerId].ColorId);
+                    else if (Camouflage.PlayerSkins.TryGetValue(localPlayer.PlayerId, out var playerSkin))
+                        name = Palette.GetColorName(playerSkin.ColorId);
                 }
             }
         }
@@ -1343,7 +1350,7 @@ public static class Utils
                 name = $"<color={Main.ModColor}>{GetString("CatchCat")}</color>\r\n" + name;
             //else if (Options.IsONMode)
             //    name = $"<color={GetRoleColorCode(CustomRoles.ONVillager)}>TOH_Y {GetString("OneNight")}</color>\r\n" + name;
-            else if (AmongUsClient.Instance.IsGamePublic)
+            else if (client.IsGamePublic)
                 name = $"<color={Main.ModColor}>TownOfHost_Y v{Main.PluginVersion}</color>\r\n" + name;
             switch (Options.GetSuffixMode())
             {
@@ -1362,11 +1369,12 @@ public static class Utils
                     name += $"\r\n<color={Main.ModColor}>{GetString("SuffixMode.RoomHost")}</color>";
                     break;
                 case SuffixModes.OriginalName:
-                    name += $"\r\n<color={Main.ModColor}>{DataManager.player.Customization.Name}</color>";
+                    name += $"\r\n<color={Main.ModColor}>{playerData.Customization.Name}</color>";
                     break;
             }
         }
-        if (name != PlayerControl.LocalPlayer.name && PlayerControl.LocalPlayer.CurrentOutfitType == PlayerOutfitType.Default) PlayerControl.LocalPlayer.RpcSetName(name);
+        if (name != localPlayer.name && localPlayer.CurrentOutfitType == PlayerOutfitType.Default)
+            localPlayer.RpcSetName(name);
     }
     private static Dictionary<byte, PlayerControl> cachedPlayers = new(15);
     public static PlayerControl GetPlayerById(int playerId) => GetPlayerById((byte)playerId);

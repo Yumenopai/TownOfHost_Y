@@ -9,6 +9,8 @@ namespace TownOfHostY.Roles.Core;
 public abstract class RoleBase : IDisposable
 {
     public PlayerControl Player { get; private set; }
+    public RoleTypes BaseRoleType { get; }
+    public bool HasEngineerVent => BaseRoleType == RoleTypes.Engineer;
     /// <summary>
     /// プレイヤーの状態
     /// </summary>
@@ -42,6 +44,7 @@ public abstract class RoleBase : IDisposable
     )
     {
         Player = player;
+        BaseRoleType = roleInfo.BaseRoleType.Invoke();
         this.hasTasks = hasTasks ?? (roleInfo.CustomRoleType == CustomRoleTypes.Crewmate ? () => HasTask.True : () => HasTask.False);
         HasAbility = hasAbility ?? roleInfo.BaseRoleType.Invoke() is
             RoleTypes.Shapeshifter or

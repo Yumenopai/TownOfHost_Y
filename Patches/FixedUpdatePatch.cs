@@ -72,8 +72,8 @@ namespace TownOfHostY
 
                     if (__instance.AmOwner)
                     {
-                        Utils.ApplySuffix();
                         PeriodicSendDirtyGameOptions();
+                        Utils.ApplySuffix();
                     }
                 }
 

@@ -53,13 +53,13 @@ public class Main : BasePlugin
     // ==========
     //Sorry for many Japanese comments.
     public const string PluginGuid = "com.yumenopai.townofhosty";
-    public const string PluginVersion = "2026.12.06";
+    public const string PluginVersion = "2026.12.24";
     // サポートされている最低のAmongUsバージョン
     public static readonly string LowestSupportedVersion = "2026.9.29";
     // このバージョンのみで公開ルームを無効にする場合
     public static readonly bool IsPublicAvailableOnThisVersion = false;
     // プレリリースかどうか
-    public static bool IsPrerelease { get; } = true;
+    public static bool IsPrerelease { get; } = false;
     public const string PluginSubVersion = "β";
     public const string PluginVersionName = "";
 
@@ -333,6 +333,7 @@ public enum CustomWinner
     God = CustomRoles.God,
     FoxSpirit = CustomRoles.FoxSpirit,
     Pirate = CustomRoles.Pirate,
+    Nemesis = CustomRoles.Nemesis,
 
     //CC
     RedL = CustomRoles.CCRedLeader,

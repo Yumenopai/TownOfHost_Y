@@ -752,6 +752,10 @@ namespace TownOfHostY
                             subArgs = args.Length < 3 ? "" : args[2];
                             GetRolesInfo(subArgs, player.PlayerId);
                             break;
+
+                        default:
+                            Utils.ShowHelp(player.PlayerId);
+                            break;
                     }
                     break;
 

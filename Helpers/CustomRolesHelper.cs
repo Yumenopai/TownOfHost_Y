@@ -27,7 +27,7 @@ static class CustomRolesHelper
         if (roleInfo != null)
             return roleInfo.CustomRoleType == CustomRoleTypes.Impostor;
         
-        return role == CustomRoles.CCRedLeader;
+        return role is CustomRoles.CCRedLeader or CustomRoles.Phantom;
     }
     public static bool IsMadmate(this CustomRoles role)
     {
@@ -99,11 +99,7 @@ static class CustomRolesHelper
         //if (Main.IsInitialRelease && role == CustomRoles.Bakery)
         //    return true;
 
-        //return role is CustomRoles.Administer
-        //    or CustomRoles.Charger
-        //    or CustomRoles.GrudgeCharger;
-
-        return false;
+        return role is CustomRoles.Nemesis;
     }
 
     public static bool IsPairRole(this CustomRoles role)
@@ -125,7 +121,7 @@ static class CustomRolesHelper
             or CustomRoles.ChainShifter
             or CustomRoles.PlatonicLover
             or CustomRoles.FoxSpirit
-            or CustomRoles.Vendetta;
+            or CustomRoles.Nemesis;
     }
 
     public static bool IsDontShowOptionRole(this CustomRoles role)
@@ -140,7 +136,6 @@ static class CustomRolesHelper
           
             or CustomRoles.EvilHacker //一旦封印
             or CustomRoles.EvilDyer //封印
-            or CustomRoles.Vendetta //封印
             or CustomRoles.Potentialist
             or CustomRoles.Impostor or CustomRoles.Crewmate;
     }
@@ -340,6 +335,7 @@ static class CustomRolesHelper
         return role switch
         {
             CustomRoles.GM => RoleTypes.GuardianAngel,
+            CustomRoles.Phantom => RoleTypes.Phantom,
 
             _ => role.IsImpostor() ? RoleTypes.Impostor : RoleTypes.Crewmate,
         };
