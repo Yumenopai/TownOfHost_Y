@@ -1150,11 +1150,11 @@ public static class Utils
         string fullText;
         if (showTitle)
         {
-            fullText = $"{FORMAT_TAG_START}{titleText}\n{text}";
+            fullText = $"{FORMAT_TAG_START}{titleText}\n{formatTag}{text}";
         }
         else
         {
-            fullText = $"{FORMAT_TAG_START}{text}";
+            fullText = $"{FORMAT_TAG_START}{formatTag}{text}";
         }
 
         // 一回の送信で収まる場合はそのまま送信
