@@ -509,7 +509,7 @@ public static class MeetingHudPatch
                 if (candidate.Is(CustomRoleTypes.Madmate) && !Options.RevengeMadByImpostor.GetBool()) continue; //マッドメイト
             }
             // 背徳者は妖狐を道連れしない
-            if (exiledplayer.Is(CustomRoles.Immoralist) && candidate.Is(CustomRoles.FoxSpirit)) continue;
+            if (exiledplayer.Is(CustomRoles.Immoralist) && (candidate.Is(CustomRoles.FoxSpirit) || candidate.Is(CustomRoleTypes.Impostor))) continue;
 
             // 第三陣営を道連れするか（設定）
             if (candidate.Is(CustomRoleTypes.Neutral) && !Options.RevengeNeutral.GetBool()) continue;
