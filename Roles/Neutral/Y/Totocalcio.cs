@@ -65,7 +65,6 @@ public sealed class Totocalcio : RoleBase, IKiller, IAdditionalWinner
 
     public bool CheckWin(ref CustomRoles winnerRole)
     {
-        if (!Player.IsAlive()) return false;
         if (betTargetId == byte.MaxValue) return false;
         var betTarget = Utils.GetPlayerById(betTargetId);
         if (betTarget == null) return false;
