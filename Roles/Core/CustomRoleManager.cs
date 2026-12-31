@@ -108,11 +108,13 @@ public static class CustomRoleManager
         //キル可能だった場合のみMurderPlayerに進む
         if (info.CanKill && info.DoKill)
         {
-            //MurderPlayer用にinfoを保存
-            CheckMurderInfos[appearanceKiller.PlayerId] = info;
             bool killerIsViper = appearanceKiller.Is(CustomRoles.Viper) || appearanceKiller.Is(CustomRoles.NormalViper);
             if (killerIsViper)
             {
+                if (!CheckMurderPatch.TryBeginViperMurder(appearanceKiller.PlayerId)) return false;
+
+                //MurderPlayer用にinfoを保存
+                CheckMurderInfos[appearanceKiller.PlayerId] = info;
                 var capKiller = appearanceKiller;
                 var capTarget = appearanceTarget;
                 _ = new LateTask(() =>
@@ -122,6 +124,8 @@ public static class CustomRoleManager
             }
             else
             {
+                //MurderPlayer用にinfoを保存
+                CheckMurderInfos[appearanceKiller.PlayerId] = info;
                 appearanceKiller.RpcMurderPlayer(appearanceTarget);
             }
             return true;

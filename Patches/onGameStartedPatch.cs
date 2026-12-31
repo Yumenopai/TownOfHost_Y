@@ -58,6 +58,7 @@ class ChangeRoleSettings
 
             Main.AllPlayerKillCooldown = new Dictionary<byte, float>();
             Main.AllPlayerSpeed = new Dictionary<byte, float>();
+            CheckMurderPatch.ClearPendingViperMurders();
 
             Main.SKMadmateNowCount = 0;
 

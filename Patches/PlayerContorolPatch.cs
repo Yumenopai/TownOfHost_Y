@@ -44,6 +44,27 @@ class CheckProtectPatch
 class CheckMurderPatch
 {
     public static Dictionary<byte, float> TimeSinceLastKill = new();
+    private static readonly Dictionary<byte, float> PendingViperMurderUntil = new();
+
+    public static bool IsViperMurderPending(byte killerId)
+    {
+        if (!PendingViperMurderUntil.TryGetValue(killerId, out var expiresAt)) return false;
+        if (Time.time < expiresAt) return true;
+
+        PendingViperMurderUntil.Remove(killerId);
+        return false;
+    }
+
+    public static bool TryBeginViperMurder(byte killerId)
+    {
+        if (IsViperMurderPending(killerId)) return false;
+
+        PendingViperMurderUntil[killerId] = Time.time + 5f;
+        return true;
+    }
+
+    public static void ClearPendingViperMurders() => PendingViperMurderUntil.Clear();
+
     public static void Update()
     {
         for (byte i = 0; i < 15; i++)
@@ -58,6 +79,12 @@ class CheckMurderPatch
     public static bool Prefix(PlayerControl __instance, [HarmonyArgument(0)] PlayerControl target)
     {
         if (!AmongUsClient.Instance.AmHost || AmongUsClient.Instance.IsGameOver) return false;
+        if (IsViperMurderPending(__instance.PlayerId))
+        {
+            Logger.Info("直近のバイパー遅延キルに対する重複要求をブロックしました。", "CheckMurder");
+            __instance.RpcMurderPlayer(target, false);
+            return false;
+        }
         RevealVisualRoleBeforeMurder(__instance, target);
 
         if (!CustomRoleManager.OnCheckMurder(__instance, target))
