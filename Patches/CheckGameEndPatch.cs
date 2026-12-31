@@ -189,7 +189,7 @@ namespace TownOfHostY
                             CustomWinnerHolder.AdditionalWinnerRoles.Add(CustomRoles.Archenemy);
                         }
                     }
-                    //弁護士且つ追跡者
+                    //弁護士
                     Lawyer.EndGameCheck();
 
                     //確定敗北陣営
